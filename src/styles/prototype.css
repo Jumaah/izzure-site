@@ -1,0 +1,138 @@
+/* =====================================================================
+   Review mode: highlights replaceable content (prototype only)
+   ===================================================================== */
+
+.show-placeholders [data-placeholder] {
+  position: relative;
+  outline: 1.5px dashed #c2410c;
+  outline-offset: 2px;
+}
+.show-placeholders [data-placeholder]::after {
+  content: attr(data-placeholder);
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  z-index: 5;
+  padding: 3px 8px;
+  border-radius: 3px;
+  background: #c2410c;
+  color: #fff;
+  font: 500 11px/1.4 system-ui, sans-serif;
+  letter-spacing: 0;
+  font-style: normal;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.show-placeholders img[data-placeholder] {
+  outline-offset: -6px;
+}
+
+/* =====================================================================
+   Prototype chrome (not part of the IZZURE design)
+   ===================================================================== */
+
+.proto-bar {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 10px;
+  background: #111;
+  color: #ddd;
+  font: 500 12px/1 system-ui, sans-serif;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+.proto-bar button {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 6px;
+  font: inherit;
+  color: inherit;
+}
+.proto-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.proto-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d97706;
+}
+.proto-seg {
+  display: flex;
+  padding: 2px;
+  border-radius: 7px;
+  background: #222;
+}
+.proto-seg button {
+  height: 26px;
+}
+.proto-seg button.is-on,
+.proto-toggle.is-on {
+  background: #fff;
+  color: #111;
+}
+.proto-toggle {
+  border: 1px solid #333 !important;
+}
+.device-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  background: #2a2f2d;
+  animation: page-in 300ms ease both;
+}
+.device-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: 100%;
+  color: #cfd5d2;
+  font: 400 12px/1.5 system-ui, sans-serif;
+}
+.device-meta p {
+  display: flex;
+  flex-direction: column;
+}
+.device-meta strong {
+  color: #fff;
+  font-weight: 600;
+}
+.device-close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #3a403e;
+  color: #fff;
+}
+.device {
+  flex: none;
+  padding: 12px;
+  border-radius: 40px;
+  background: #0c0e0d;
+  box-shadow:
+    0 0 0 1px #444,
+    0 30px 80px rgba(0, 0, 0, 0.45);
+  transform-origin: top center;
+}
+.device iframe {
+  height: 100%;
+  border: 0;
+  border-radius: 30px;
+  background: var(--canvas);
+}

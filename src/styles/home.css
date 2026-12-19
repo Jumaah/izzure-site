@@ -1,0 +1,539 @@
+/* =====================================================================
+   Home · Hero
+   Transparent collection image on the page surface. No frame, no block.
+   ===================================================================== */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: clamp(640px, 94svh, 840px);
+  padding-top: var(--header-h);
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(60% 70% at var(--hero-glow-x, 34%) 52%, rgba(230, 236, 232, 0.95), rgba(230, 236, 232, 0) 70%),
+    var(--canvas);
+}
+:root[dir='ltr'] .hero {
+  --hero-glow-x: 66%;
+}
+.hero-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: 1fr auto auto 1fr;
+  column-gap: var(--gutter);
+  align-items: end;
+}
+.hero-title {
+  grid-column: 1 / span 5;
+  grid-row: 2;
+  position: relative;
+  z-index: 3;
+}
+.hero-body {
+  grid-column: 1 / span 5;
+  grid-row: 3;
+  align-self: start;
+  position: relative;
+  z-index: 3;
+}
+.hero-visual {
+  grid-column: 6 / span 7;
+  grid-row: 1 / -1;
+  align-self: center;
+  position: relative;
+  margin: 0;
+  margin-inline-start: -4%;
+  margin-inline-end: -6%;
+  aspect-ratio: 1600 / 1398;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: var(--s-5);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+:root[dir='ltr'] .hero-eyebrow {
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.display {
+  font-family: var(--font-display);
+  font-size: var(--fs-display);
+  font-weight: var(--display-weight);
+  line-height: var(--display-leading);
+  letter-spacing: -0.012em;
+}
+.display-line {
+  display: block;
+}
+.display-accent {
+  font-style: normal;
+  color: var(--teal);
+}
+:root[dir='ltr'] .display-accent {
+  font-style: italic;
+}
+.hero-lede {
+  max-width: 29rem;
+  margin-top: var(--s-6);
+  font-size: var(--fs-lede);
+  line-height: 1.95;
+  color: var(--ink-2);
+}
+:root[dir='ltr'] .hero-lede {
+  line-height: 1.7;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-4) var(--s-6);
+  margin-top: var(--s-7);
+}
+
+/* Visual layers */
+.hero-img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation:
+    hero-in 1.6s var(--ease-out) 200ms both,
+    hero-float 9s ease-in-out 1.8s infinite;
+}
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.985);
+  }
+}
+@keyframes hero-float {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.hero-glow {
+  position: absolute;
+  z-index: 0;
+  left: 8%;
+  top: -4%;
+  width: 76%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.4) 38%, rgba(255, 255, 255, 0) 68%);
+  animation: page-in 2s var(--ease) both;
+}
+.hero-halo {
+  position: absolute;
+  z-index: 1;
+  left: 16%;
+  top: 7%;
+  width: 60%;
+  overflow: visible;
+}
+.hero-halo circle {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 0.18;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0.75;
+  animation: halo-draw 2.6s var(--ease-out) 500ms forwards;
+}
+@keyframes halo-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+/* Horizon: a hairline surface the composition rests on. */
+.hero-visual::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  top: 85%;
+  inset-inline-start: 6%;
+  inset-inline-end: -60vw;
+  height: 1px;
+  background: linear-gradient(var(--horizon-dir, 270deg), transparent, var(--line-strong) 22%, var(--line-strong));
+}
+
+:root[dir='ltr'] .hero-visual {
+  --horizon-dir: 90deg;
+}
+.hero-foot {
+  display: flex;
+  align-items: center;
+  gap: var(--s-5);
+  height: 72px;
+  color: var(--ink-3);
+  font-size: 0.98rem;
+}
+.hero-scroll {
+  position: relative;
+  width: 1px;
+  height: 44px;
+  overflow: hidden;
+  background: var(--line);
+}
+.hero-scroll i {
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  animation: thread 2.8s var(--ease) infinite;
+}
+@keyframes thread {
+  0% {
+    transform: translateY(-100%);
+  }
+  60%,
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+/* =====================================================================
+   Home · Collection preview (two selected fragrances)
+   ===================================================================== */
+
+.preview {
+  padding-block: var(--section);
+}
+.preview-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: 1fr auto 1fr;
+  column-gap: var(--gutter);
+}
+.preview-intro {
+  grid-column: 1 / span 4;
+  grid-row: 1 / span 2;
+  align-self: end;
+  max-width: 30rem;
+}
+.preview-text {
+  margin-top: var(--s-4);
+  color: var(--ink-2);
+}
+.preview-actions {
+  grid-column: 1 / span 4;
+  grid-row: 3;
+  align-self: start;
+  margin-top: var(--s-7);
+}
+.preview-pair {
+  --fgrid-cols: 2;
+  grid-column: 6 / span 7;
+  grid-row: 1 / span 3;
+}
+
+/* =====================================================================
+   Home · Maison preview (the dark moment)
+   ===================================================================== */
+
+.mpreview {
+  background: var(--deep);
+  color: var(--ivory);
+  padding-block: var(--section);
+  overflow: hidden;
+}
+.mpreview-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-items: center;
+}
+.mpreview-copy {
+  grid-column: 1 / span 5;
+}
+.mpreview-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-statement);
+  font-weight: var(--display-weight);
+  line-height: var(--display-leading);
+}
+.mpreview-title span {
+  color: var(--gold-soft);
+}
+.mpreview-text {
+  max-width: 28rem;
+  margin-top: var(--s-5);
+  color: rgba(241, 239, 232, 0.74);
+}
+.mpreview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-4) var(--s-6);
+  margin-top: var(--s-7);
+}
+.mpreview-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--ivory-2);
+}
+.mpreview-meta i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.mpreview-visual {
+  grid-column: 7 / span 6;
+  position: relative;
+  padding-bottom: var(--s-9);
+}
+.mpreview-img {
+  overflow: hidden;
+}
+.mpreview-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scale: 1.04; /* hides rounded corners baked into the chapter photos */
+  transition: transform 1.4s var(--ease-out);
+}
+.mpreview-img.is-lead {
+  width: 84%;
+  margin-inline-start: auto;
+  aspect-ratio: 4 / 3;
+}
+.mpreview-img.is-detail {
+  position: absolute;
+  bottom: 0;
+  inset-inline-start: 0;
+  width: 40%;
+  aspect-ratio: 4 / 5;
+  outline: 10px solid var(--deep);
+}
+.mpreview:hover .mpreview-img img {
+  transform: scale(1.03);
+}
+
+/* =====================================================================
+   Home · Signature interlude (Maison → footer)
+   Continues the Maison tone, lifts into a faint mist halo around the
+   wordmark, then settles into the deeper footer tone.
+   ===================================================================== */
+
+.signature {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(180deg, var(--deep) 0%, var(--deep) 30%, var(--footer) 100%);
+  color: var(--ivory);
+  padding-block: var(--s-4) var(--s-9);
+  text-align: center;
+}
+.signature-haze {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 34% 38% at 50% 56%, rgba(230, 236, 232, 0.08), rgba(230, 236, 232, 0.03) 55%, rgba(230, 236, 232, 0) 100%),
+    radial-gradient(ellipse 60% 70% at 50% 58%, rgba(36, 95, 88, 0.26), rgba(36, 95, 88, 0.1) 50%, rgba(36, 95, 88, 0.03) 78%, rgba(36, 95, 88, 0) 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 22%, #000 62%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 22%, #000 62%, transparent);
+  pointer-events: none;
+}
+.signature-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.signature-thread {
+  width: 1px;
+  height: 56px;
+  margin-bottom: var(--s-6);
+  background: linear-gradient(180deg, rgba(180, 154, 103, 0), var(--gold));
+  opacity: 0.7;
+}
+.signature-mark .wordmark {
+  filter: invert(1) brightness(1.8) drop-shadow(0 0 18px rgba(230, 236, 232, 0.28));
+}
+.signature-line {
+  max-width: 30rem;
+  margin-top: var(--s-6);
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 1.1rem + 1.1vw, 2.05rem);
+  font-weight: var(--heading-weight);
+  line-height: 1.5;
+  color: var(--ivory);
+}
+:root[dir='ltr'] .signature-line {
+  font-style: italic;
+  line-height: 1.25;
+}
+.signature-echo {
+  margin-top: var(--s-3);
+  font-size: 1.05rem;
+  color: rgba(230, 236, 232, 0.56);
+}
+.signature-echo.latin {
+  font-style: italic;
+  font-size: 1.2rem;
+}
+
+/* =====================================================================
+   Home · responsive
+   ===================================================================== */
+
+@media (max-width: 1100px) {
+  .hero-title,
+  .hero-body {
+    grid-column: 1 / span 6;
+  }
+  .hero-visual {
+    grid-column: 6 / span 7;
+  }
+  .preview-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--s-8);
+  }
+  .preview-intro {
+    max-width: 36rem;
+  }
+  .preview-actions {
+    margin-top: 0;
+  }
+}
+
+/* Tablet: stacked hero with the visual leading, text below. */
+@media (max-width: 960px) {
+  .hero {
+    min-height: 0;
+  }
+  .hero-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: var(--s-6);
+  }
+  .hero-title {
+    order: 1;
+  }
+  .hero-visual {
+    order: 2;
+    width: min(108%, 720px);
+    margin: var(--s-4) auto 0;
+    margin-inline-start: auto;
+  }
+  .hero-body {
+    order: 3;
+    margin-top: var(--s-4);
+  }
+  .hero-foot {
+    display: none;
+  }
+  .hero {
+    padding-bottom: var(--s-9);
+  }
+
+  .mpreview-grid {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: var(--s-8);
+  }
+}
+
+@media (max-width: 860px) {
+  .hero {
+    --hero-glow-x: 50%;
+    background:
+      radial-gradient(90% 40% at 50% 46%, rgba(230, 236, 232, 0.95), rgba(230, 236, 232, 0) 70%),
+      var(--canvas);
+  }
+  .hero-grid {
+    padding-top: var(--s-6);
+  }
+  .hero-eyebrow {
+    margin-bottom: var(--s-4);
+  }
+  .hero-eyebrow .emblem {
+    width: 34px !important;
+    height: 34px !important;
+  }
+  .display {
+    font-size: clamp(2rem, 1.1rem + 4.6vw, 2.75rem);
+  }
+  :root[dir='ltr'] .display {
+    font-size: clamp(2.5rem, 1.5rem + 5vw, 3.2rem);
+  }
+  .hero-visual {
+    width: min(100%, 600px);
+    margin-inline: auto;
+    margin-top: 0;
+  }
+  .hero-visual::after {
+    inset-inline: -10vw;
+    background: linear-gradient(90deg, transparent, var(--line-strong) 25%, var(--line-strong) 75%, transparent);
+  }
+  .hero-body {
+    margin-top: var(--s-4);
+  }
+  .hero-lede {
+    margin-top: 0;
+    font-size: 1rem;
+  }
+  .hero-actions {
+    margin-top: var(--s-6);
+  }
+  .hero {
+    padding-bottom: var(--s-8);
+  }
+
+  .preview {
+    padding-block: var(--s-9);
+  }
+  .preview-grid {
+    gap: var(--s-7);
+  }
+  .preview-actions {
+    align-self: stretch;
+  }
+  .preview-actions .btn {
+    width: 100%;
+  }
+
+  .mpreview {
+    padding-block: var(--s-9);
+  }
+  .mpreview-visual {
+    padding-bottom: var(--s-8);
+  }
+  .mpreview-img.is-lead {
+    width: 86%;
+  }
+  .mpreview-img.is-detail {
+    width: 44%;
+    outline-width: 8px;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero-visual {
+    width: 118%;
+    max-width: none;
+    margin-inline: -9%;
+  }
+  .hero-actions .btn,
+  .mpreview-actions .btn {
+    flex: 1 1 100%;
+  }
+  .hero-actions .text-link {
+    margin-inline: auto;
+  }
+}

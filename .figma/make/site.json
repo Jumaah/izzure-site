@@ -1,0 +1,12 @@
+{
+  "description": "IZZURE design prototype: an editorial Arabic-first fragrance house experience with WhatsApp inquiries.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  },
+  "title": "IZZURE — دار عطور",
+  "language": "ar"
+}

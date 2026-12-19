@@ -1,0 +1,598 @@
+/* =====================================================================
+   Collection page
+   ===================================================================== */
+
+.collection-hero {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-items: end;
+  padding-top: calc(var(--header-h) + var(--s-9));
+  padding-bottom: var(--s-9);
+}
+.collection-hero-copy {
+  grid-column: 1 / span 7;
+}
+.collection-intro {
+  max-width: 34rem;
+  margin-top: var(--s-5);
+  font-size: var(--fs-lede);
+  color: var(--ink-2);
+}
+.moments {
+  grid-column: 9 / span 4;
+}
+.moments-label {
+  margin-bottom: var(--s-2);
+  font-size: 0.9rem;
+  color: var(--ink-3);
+}
+.moments-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+}
+.moment {
+  position: relative;
+  min-height: 44px;
+  font-size: 1rem;
+  color: var(--ink-3);
+  transition: color var(--t-fast) var(--ease);
+}
+.moment::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 8px;
+  height: 1px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: var(--origin-start, right);
+  transition: transform var(--t-med) var(--ease-out);
+}
+.moment:hover,
+.moment.is-on {
+  color: var(--ink);
+}
+.moment.is-on::after {
+  transform: scaleX(1);
+}
+.moments-count {
+  margin-top: var(--s-2);
+  min-height: 1.6em;
+  font-size: 0.88rem;
+  color: var(--teal);
+}
+
+.gallery {
+  padding-bottom: var(--section);
+}
+.gallery-grid {
+  --fgrid-cols: 4;
+}
+
+.consult {
+  padding-bottom: var(--section);
+}
+.consult-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-6);
+  padding: var(--s-7) var(--s-8);
+  background: var(--mist);
+}
+.consult-inner p {
+  max-width: 34rem;
+  margin-top: var(--s-2);
+  color: var(--ink-2);
+}
+
+/* =====================================================================
+   Fragrance page
+   ===================================================================== */
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline-start: var(--margin);
+}
+.product-info {
+  grid-column: 1 / span 5;
+  grid-row: 1;
+  padding-top: calc(var(--header-h) + var(--s-8));
+  padding-bottom: var(--s-10);
+}
+.product-gallery {
+  grid-column: 7 / span 6;
+  grid-row: 1;
+  margin-inline-end: calc(-1 * max(0px, (100vw - var(--max)) / 2));
+}
+.product-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 640px;
+  max-height: 1000px;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--header-h);
+}
+.product-main {
+  flex: 1;
+  aspect-ratio: auto;
+}
+.product-main img {
+  object-position: 50% 60%;
+}
+.product-gallery-meta {
+  position: absolute;
+  inset-inline: 40px;
+  bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-ui);
+  font-size: var(--fs-label);
+  letter-spacing: 0.12em;
+  color: var(--ink-2);
+}
+.product-gallery-meta .latin {
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+}
+.product-gallery-meta .rule {
+  flex: 1;
+  height: 1px;
+  background: var(--line-strong);
+}
+.crumbs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: var(--s-8);
+  font-size: 0.9rem;
+  color: var(--ink-3);
+}
+.crumbs a:hover,
+.crumbs [aria-current] {
+  color: var(--ink);
+}
+
+.mood {
+  position: relative;
+  height: clamp(420px, 64vh, 680px);
+  overflow: hidden;
+  background: var(--deep);
+}
+.mood img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(0.4) brightness(0.62);
+}
+.mood-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(20, 28, 26, 0.72), rgba(20, 28, 26, 0.05) 60%);
+}
+.mood-copy {
+  position: absolute;
+  inset-inline: 0;
+  bottom: var(--s-9);
+  color: var(--ivory);
+}
+.mood-name {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 2rem + 5vw, 7rem);
+  font-weight: 300;
+  line-height: 1.1;
+}
+.mood-line {
+  max-width: 36rem;
+  margin-top: var(--s-3);
+  font-size: var(--fs-lede);
+  color: rgba(241, 239, 232, 0.82);
+}
+
+.next {
+  padding-top: var(--s-9);
+}
+.next-link {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  padding-block: var(--s-6);
+  border-bottom: 1px solid var(--line-strong);
+}
+.next-label {
+  grid-column: 1 / -1;
+  font-size: 0.9rem;
+  color: var(--ink-3);
+}
+.next-name {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 1.6rem + 4vw, 5rem);
+  font-weight: var(--display-weight);
+  line-height: 1.25;
+  transition: color var(--t-med) var(--ease);
+}
+.next-arrow {
+  padding-bottom: 18px;
+}
+.next-arrow svg {
+  transition: translate var(--t-med) var(--ease-out);
+}
+.next-link:hover .next-name {
+  color: var(--teal);
+}
+.next-link:hover .icon-dir {
+  translate: calc(var(--dir) * 10px) 0;
+}
+.others {
+  padding-block: var(--s-9) var(--section);
+}
+.others-head {
+  margin-bottom: var(--s-7);
+}
+.others-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gutter);
+}
+.other {
+  display: block;
+}
+.other .fv {
+  aspect-ratio: 1 / 1;
+}
+.other:hover .fv img {
+  transform: scale(1.035);
+}
+.other-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: var(--s-4);
+}
+.other-name {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: var(--heading-weight);
+}
+.other-latin {
+  color: var(--ink-3);
+  font-size: 1.1rem;
+}
+:root[dir='ltr'] .other-latin {
+  display: none;
+}
+.other-line {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink-2);
+  font-size: 0.96rem;
+}
+.notfound {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-6);
+  padding-block: calc(var(--header-h) + var(--s-10)) var(--section);
+}
+
+/* =====================================================================
+   Maison page
+   ===================================================================== */
+
+/* Preserved hero */
+.maison-hero {
+  background: var(--deep);
+  color: var(--ivory);
+  padding-top: calc(var(--header-h) + var(--s-9));
+  padding-bottom: var(--s-10);
+  overflow: hidden;
+}
+.maison-hero-inner {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-items: center;
+}
+.maison-hero-copy {
+  grid-column: 1 / span 6;
+}
+.maison-emblem {
+  margin-bottom: var(--s-7);
+}
+.maison-title {
+  margin-top: var(--s-4);
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 1.5rem + 4.2vw, 5.4rem);
+  font-weight: var(--display-weight);
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+}
+:root[dir='ltr'] .maison-title {
+  line-height: 1.04;
+}
+.maison-title span {
+  color: var(--gold-soft);
+}
+.maison-latin {
+  margin-top: var(--s-5);
+  font-size: 1.45rem;
+  color: var(--ivory-2);
+  text-align: start;
+}
+.maison-hero-figure {
+  grid-column: 8 / span 5;
+  margin: 0;
+}
+.maison-hero-figure img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 40% 50%;
+}
+.maison-hero-figure figcaption {
+  margin-top: var(--s-3);
+  font-size: 1.05rem;
+  color: var(--ivory-2);
+  text-align: start;
+}
+
+/* Unified story stages */
+.stages {
+  position: relative;
+  padding-block: var(--s-9) var(--s-6);
+}
+.stages-thread {
+  position: absolute;
+  top: 0;
+  bottom: var(--s-9);
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(180deg, var(--gold), rgba(180, 154, 103, 0.1));
+  opacity: 0.55;
+}
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-items: center;
+  padding-block: var(--s-8);
+}
+.stage-copy {
+  grid-column: 1 / span 5;
+  grid-row: 1;
+}
+.stage-media {
+  grid-column: 7 / span 6;
+  grid-row: 1;
+  position: relative;
+  overflow: hidden;
+  background: var(--mist);
+}
+.stage-media img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  scale: 1.04; /* hides rounded corners baked into the chapter photos */
+  transition: transform 1.4s var(--ease-out);
+}
+.stage:hover .stage-media img {
+  transform: scale(1.025);
+}
+.stage.is-flipped .stage-copy {
+  grid-column: 8 / span 5;
+}
+.stage.is-flipped .stage-media {
+  grid-column: 1 / span 6;
+}
+/* Gentle variation on the opening stage (child 1 is the thread) */
+.stage:nth-child(2) .stage-media img {
+  aspect-ratio: 4 / 4.4;
+}
+.stage:nth-child(2) .stage-media {
+  grid-column: 8 / span 4;
+}
+.stage-kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--ink-3);
+}
+.stage-kicker::before {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.7;
+}
+.stage-kicker .latin {
+  font-size: 1.15rem;
+}
+.stage .h2 {
+  margin-top: var(--s-3);
+}
+:root[dir='ltr'] .stage .h2 {
+  margin-top: 0;
+}
+.stage-excerpt {
+  margin-top: var(--s-4);
+  font-size: var(--fs-lede);
+  line-height: 1.8;
+  color: var(--ink);
+}
+.stage-body {
+  max-width: 34rem;
+  margin-top: var(--s-4);
+  color: var(--ink-2);
+  line-height: 1.95;
+}
+:root[dir='ltr'] .stage-body {
+  line-height: 1.75;
+}
+.stages-close {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-6);
+  padding-block: var(--s-9) var(--section);
+  text-align: center;
+}
+.stages-close-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: var(--display-weight);
+  line-height: var(--heading-leading);
+}
+
+/* =====================================================================
+   Pages · responsive
+   ===================================================================== */
+
+@media (max-width: 1100px) {
+  .collection-hero {
+    display: block;
+  }
+  .moments {
+    margin-top: var(--s-7);
+  }
+}
+
+@media (max-width: 960px) {
+  .gallery-grid {
+    --fgrid-cols: 2;
+  }
+}
+
+@media (max-width: 860px) {
+  .collection-hero {
+    padding-top: calc(var(--header-h) + var(--s-7));
+    padding-bottom: var(--s-7);
+  }
+  .moments-list {
+    gap: 0 20px;
+  }
+  .moment {
+    flex: none;
+  }
+  .consult-inner {
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--s-6) var(--s-5);
+  }
+
+  /* Fragrance page: image first, then the panel */
+  .product-grid {
+    display: flex;
+    flex-direction: column;
+    padding-inline: 0;
+  }
+  .product-gallery {
+    margin: 0;
+  }
+  .product-sticky {
+    position: relative;
+    height: auto;
+    min-height: 0;
+  }
+  .product-main {
+    aspect-ratio: 4 / 4.6;
+  }
+  .product-gallery-meta {
+    inset-inline: 20px;
+    bottom: 16px;
+  }
+  .product-info {
+    padding: var(--s-6) var(--margin) var(--s-8);
+  }
+  .crumbs {
+    margin-bottom: var(--s-5);
+  }
+  .mood {
+    height: 420px;
+  }
+  .mood-copy {
+    bottom: var(--s-7);
+  }
+  .others-list {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: calc(-1 * var(--margin));
+    padding-inline: var(--margin);
+    scroll-padding-inline: var(--margin);
+    gap: 16px;
+  }
+  .others-list > * {
+    flex: 0 0 64%;
+    scroll-snap-align: start;
+  }
+  .others-list::-webkit-scrollbar {
+    display: none;
+  }
+  .others {
+    padding-block: var(--s-8) var(--s-9);
+  }
+
+  /* Maison */
+  .maison-hero {
+    padding-top: calc(var(--header-h) + var(--s-7));
+    padding-bottom: var(--s-8);
+  }
+  .maison-hero-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--s-7);
+  }
+  .maison-emblem {
+    width: 64px !important;
+    height: 64px !important;
+    margin-bottom: var(--s-5);
+  }
+  .maison-hero-figure {
+    width: 80%;
+    margin-inline-start: auto;
+  }
+  .stages {
+    padding-top: var(--s-6);
+  }
+  .stages-thread {
+    display: none;
+  }
+  .stage,
+  .stage.is-flipped {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--s-5);
+    padding-block: var(--s-7);
+  }
+  .stage .stage-media {
+    width: auto;
+    margin-inline: calc(-1 * var(--margin));
+  }
+  .stage.is-flipped .stage-media {
+    margin-inline: calc(-1 * var(--margin)) 18%;
+  }
+  .stage:nth-child(2) .stage-media {
+    margin-inline: 18% calc(-1 * var(--margin));
+  }
+  .stage:nth-child(2) .stage-media img {
+    aspect-ratio: 4 / 4.6;
+  }
+  .stage-copy {
+    position: relative;
+  }
+}
+
+@media (max-width: 560px) {
+}
